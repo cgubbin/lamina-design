@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "package": "lamina-design",
+  "siblings": {
+    "argloc": {
+      "ref": "2489039e49056b89163bf2f31d76e8ede6ce3278",
+      "version": "0.3.4"
+    },
+    "lamina-core": {
+      "ref": "fdfbd073572d9821e5d3640c6f7edbc768f32176",
+      "version": "0.2.0"
+    },
+    "lamina-units": {
+      "ref": "75d76a2d2f84ba99c9f0843d63e1cb00cd5fc9ff",
+      "version": "0.1.1"
+    },
+    "lamina-materials": {
+      "ref": "b4360d94f91395d7a4fe14bb2903381243501c71",
+      "version": "0.2.0"
+    },
+    "lamina-mode": {
+      "ref": "d2cf8b79d6cb8e2d756aaf5f55490a3c2b906527",
+      "version": "0.2.1"
+    }
+  },
+  "scientific_evidence": [
+    "Reviewed source integration, 29 November 2026; numerical test/reference inputs are retained in this source tree."
+  ]
+}
