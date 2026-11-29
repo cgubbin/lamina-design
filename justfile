@@ -6,7 +6,7 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 
 version:
     cargo metadata --format-version 1 \
-        | jq -r '.packages[] | select(.name=="confi") | .version'
+        | jq -r '.packages[] | select(.name=="lamina-design") | .version'
 
 # -----------------------
 # Core workflow
@@ -72,7 +72,10 @@ coverage-ci:
 # -----------------------
 
 run *args:
-    cargo run -- {{args}}
+    cargo run --example bragg_design -- {{args}}
+
+slab:
+    cargo run --example slab_design
 
 watch:
     cargo watch -x check -x test

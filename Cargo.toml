@@ -3,7 +3,7 @@ name = "lamina-design"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "Rust project template with library and binary"
+description = "Solver-independent differentiable engineering design foundations"
 license = "MIT OR Apache-2.0"
 
 [lib]
@@ -12,12 +12,15 @@ path = "src/lib.rs"
 
 
 [dependencies]
-thiserror = "2.0.20"
-lamina-core = {path = "../lamina-core"}
-lamina-materials = {path = "../lamina-materials"}
-lamina-units = {path = "../lamina-units"}
+lamina-units = { version = "0.1.1", path = "../lamina-units" }
 
 [dev-dependencies]
+lamina-core = { version = "0.2.0", path = "../lamina-core" }
+lamina-materials = { version = "0.2.0", path = "../lamina-materials" }
+serde_json = "1.0.154"
+lamina-mode = { version = "0.2.1", path = "../lamina-mode" }
+num-complex = "0.4.6"
+ndarray = "0.17.2"
 approx = "0.5.1"
 
 
@@ -33,3 +36,10 @@ tag = true
 push = true
 publish = true
 sign-commit = false
+
+[profile.release-test]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+debug-assertions = true
