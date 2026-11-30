@@ -15,10 +15,10 @@ path = "src/lib.rs"
 lamina-units = { version = "0.1.1", path = "../lamina-units" }
 
 [dev-dependencies]
-lamina-core = { version = "0.2.0", path = "../lamina-core" }
+lamina-core = { version = "0.2.2", path = "../lamina-core" }
 lamina-materials = { version = "0.2.0", path = "../lamina-materials" }
 serde_json = "1.0.154"
-lamina-mode = { version = "0.2.1", path = "../lamina-mode" }
+lamina-mode = { version = "0.2.2", path = "../lamina-mode" }
 num-complex = "0.4.6"
 ndarray = "0.17.2"
 approx = "0.5.1"

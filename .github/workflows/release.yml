@@ -78,9 +78,15 @@ jobs:
             ${{ runner.temp }}/lamina-design-*-tests.log
             lamina-design/release-dependencies.json
             lamina-design/target/package/*.crate
+      - name: Verify whether the exact archive is already published
+        id: existing
+        working-directory: lamina-design
+        run: python3 .scripts/check-existing-release.py
       - uses: rust-lang/crates-io-auth-action@v1
+        if: steps.existing.outputs.publish == 'true'
         id: auth
       - name: Publish validated archive
+        if: steps.existing.outputs.publish == 'true'
         working-directory: lamina-design
         run: cargo publish -p lamina-design --locked
         env:

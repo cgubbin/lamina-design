@@ -27,6 +27,8 @@ with tarfile.open(archive) as tf:
 PY
 # No sibling path configuration or patches are passed into this directory.
 cd "$probe/$(basename "$archive" .crate)"
+# Manifest-directory constants in cached test binaries must point at this extraction.
+export CARGO_TARGET_DIR="$probe/target"
 cargo metadata --locked --format-version 1 | python3 "$checker" registry
 profile=$(python3 -c 'import tomllib; p=tomllib.load(open("Cargo.toml","rb")); print("release-test" if "release-test" in p.get("profile", {}) else "release")')
 cargo test --locked --profile "$profile" --all-targets --all-features

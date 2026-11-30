@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 (2026-11-30)
 
 - Preserve and migrate the original directional-coupler example to current mode-family, field-recovery and stack conversion APIs; retain its original numerical regression.
 
