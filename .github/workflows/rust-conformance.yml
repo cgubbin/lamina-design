@@ -1,0 +1,65 @@
+name: Rust conformance
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rust: ["1.85.0", "1.94.0", "stable"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lamina-design
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check tag and load pinned inputs
+        id: deps
+        working-directory: lamina-design
+        run: |
+          python3 .scripts/release_metadata.py outputs
+      - uses: actions/checkout@v4
+        with:
+          repository: cgubbin/argloc
+          ref: ${{ steps.deps.outputs.argloc }}
+          path: argloc
+      - uses: actions/checkout@v4
+        with:
+          repository: cgubbin/lamina-core
+          ref: ${{ steps.deps.outputs.lamina_core }}
+          path: lamina-core
+      - uses: actions/checkout@v4
+        with:
+          repository: cgubbin/lamina-units
+          ref: ${{ steps.deps.outputs.lamina_units }}
+          path: lamina-units
+      - uses: actions/checkout@v4
+        with:
+          repository: cgubbin/lamina-materials
+          ref: ${{ steps.deps.outputs.lamina_materials }}
+          path: lamina-materials
+      - uses: actions/checkout@v4
+        with:
+          repository: cgubbin/lamina-mode
+          ref: ${{ steps.deps.outputs.lamina_mode }}
+          path: lamina-mode
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ matrix.rust }}
+      - name: Verify pinned sources
+        working-directory: lamina-design
+        run: python3 .scripts/release_metadata.py verify
+      - name: Check runtime library at its declared minimum
+        if: matrix.rust == '1.85.0'
+        working-directory: lamina-design
+        run: cargo check --locked --lib
+      - name: Test full design and solver examples
+        if: matrix.rust != '1.85.0'
+        working-directory: lamina-design
+        run: cargo test --locked --profile release-test --all-targets --all-features

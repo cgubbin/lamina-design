@@ -7,20 +7,20 @@
       "version": "0.3.4"
     },
     "lamina-core": {
-      "ref": "fdfbd073572d9821e5d3640c6f7edbc768f32176",
-      "version": "0.2.0"
+      "ref": "31d8f0fae5075d2ee08d789f5e93556fc0976e60",
+      "version": "0.2.2"
     },
     "lamina-units": {
-      "ref": "75d76a2d2f84ba99c9f0843d63e1cb00cd5fc9ff",
+      "ref": "8caef3a00d36866cfb05d9aad452f5f7bd4fb91d",
       "version": "0.1.1"
     },
     "lamina-materials": {
-      "ref": "b4360d94f91395d7a4fe14bb2903381243501c71",
+      "ref": "0169f8ff1ca4d9cd106c9e4e9a02170ca717bc68",
       "version": "0.2.0"
     },
     "lamina-mode": {
-      "ref": "d2cf8b79d6cb8e2d756aaf5f55490a3c2b906527",
-      "version": "0.2.1"
+      "ref": "956b9bb8c745633d4a063d881701c60264dba0c2",
+      "version": "0.2.2"
     }
   },
   "scientific_evidence": [
